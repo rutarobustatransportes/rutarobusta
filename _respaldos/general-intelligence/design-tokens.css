@@ -1,0 +1,172 @@
+/* Design tokens from DESIGN.md (General Intelligence Company — pastoral pixel futurism).
+   Display font: Newsreader (replaces the pixel serif) / Inter (see DESIGN.md › Project notes).
+   Every value used by styles.css lives here. */
+:root {
+  /* ---------- Colors · accent ---------- */
+  --color-sky: #0081c0;
+  --color-sky-edge: #41a1cf;
+  --color-mint: #a0d7d1;
+  --color-mint-soft: #d0ebe8;
+  --color-mint-wash: #e7f5f3;
+
+  /* ---------- Colors · neutral ---------- */
+  --color-button: #1f1f29;
+  --color-button-edge: #282834;
+  --color-ink: #2c2c2c;
+  --color-stripe-dark: #334444;
+  --color-body: #444141;
+  --color-muted: #646464;
+  --color-stripe-mid: #576a6a;
+  --color-stripe-soft: #728383;
+  --color-stripe-pale: #a5afaf;
+  --color-subtle: #b4b8b4;
+  --color-stripe-light: #cfd3cf;
+  --color-rule: #dee2de;
+  --color-field-edge: #e5e5e5;
+  --color-frame-wash: #f9faf7;
+  --color-canvas: #fefffc;
+  --color-white: #ffffff;
+  /* Project addition: readable error marker (DESIGN.md › Project notes) */
+  --color-alert: #c2410c;
+
+  /* ---------- Colors · alpha recipes ---------- */
+  --alpha-white-0: rgba(255, 255, 255, 0);
+  --alpha-white-08: rgba(255, 255, 255, 0.08);
+  --alpha-white-12: rgba(255, 255, 255, 0.12);
+  --alpha-white-16: rgba(255, 255, 255, 0.16);
+  --alpha-white-20: rgba(255, 255, 255, 0.2);
+  --alpha-white-24: rgba(255, 255, 255, 0.24);
+  --alpha-white-80: rgba(255, 255, 255, 0.8);
+  --alpha-white-85: rgba(255, 255, 255, 0.85);
+  --alpha-black-04: rgba(0, 0, 0, 0.04);
+  --alpha-black-07: rgba(0, 0, 0, 0.07);
+  --alpha-black-12: rgba(0, 0, 0, 0.12);
+  --alpha-black-14: rgba(0, 0, 0, 0.14);
+  --alpha-black-35: rgba(0, 0, 0, 0.35);
+  --alpha-black-0: rgba(0, 0, 0, 0);
+  --alpha-black-82: rgba(0, 0, 0, 0.82);
+  --alpha-ink-16: rgba(44, 44, 44, 0.16);
+  --alpha-ink-24: rgba(44, 44, 44, 0.24);
+  --alpha-frame: rgba(222, 226, 222, 0.16);
+  --alpha-nav-a: rgba(249, 250, 247, 0.12);
+  --alpha-nav-b: rgba(249, 250, 247, 0.18);
+  --alpha-nav-light: rgba(254, 255, 252, 0.82);
+
+  /* ---------- Shadows ---------- */
+  --shadow-glass: 0px 2px 6px 0px rgba(0, 0, 0, 0.15);
+  --shadow-inner-sheet: 0px 1px 1px 0px rgba(0, 0, 0, 0.08), 0px 4px 5px 0px rgba(0, 0, 0, 0.08);
+  --shadow-media-rim: 0px 2px 2px 0px rgba(0, 0, 0, 0.06), 0px 0px 0px 5px rgba(0, 0, 0, 0.04);
+  --shadow-capsule: 0px 1px 1px 0px rgba(0, 0, 0, 0.04);
+
+  /* ---------- Font families ---------- */
+  --font-display: "Newsreader", Georgia, serif;
+  --font-sans: "af", "Inter", Arial, sans-serif;
+
+  /* ---------- Type recipes ---------- */
+  --weight-display: 500;
+  --weight-display-strong: 500;
+  --weight-sans: 500;
+  --tracking-display: -0.02em;
+  --tracking-identity: -0.04em;
+  --tracking-sans: -0.01em;
+
+  --text-product-display: 54px;  --leading-product-display: 1.1;
+  --text-heading: 48px;          --leading-heading: 1.1;
+  --text-hero-promise: 40px;     --leading-hero-promise: 1.1;
+  --text-identity: 27px;         --leading-identity: 1.5;
+  --text-card-heading: 18px;     --leading-card-heading: 1.3;
+  --text-body: 15px;             --leading-body: 1.4;
+  --text-body-lg: 17px;          --leading-body-lg: 1.3;
+  --text-caption: 13px;          --leading-caption: 1.3;
+  --text-utility: 13px;          --leading-utility: 1.4;
+
+  /* ---------- Spacing ---------- */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-128: 128px;
+  --space-200: 200px;
+
+  /* ---------- Containers ---------- */
+  --wide-max: 1280px;
+  --wide-pad: 20px;
+  --pair-max: 1080px;
+  --pair-pad: 48px;
+  --hero-panel-max: 500px;
+  --prose-max: 360px;
+  --thesis-max: 700px;
+  --invite-text-max: 842px;
+
+  /* ---------- Component sizes ---------- */
+  --nav-top: 16px;
+  --nav-h: 54px;
+  --control-h: 36px;
+  --field-h: 38px;
+  --field-max: 222px;
+  --input-h: 44px;
+  --capsule-w: 12px;
+  --capsule-h: 16px;
+  --chevron-w: 6px;
+  --chevron-h: 10px;
+  --icon: 14px;
+  --stripe: 6px;
+  --stripe-gap: 2px;
+  --invite-h: 800px;
+  --invite-inset: 24px;
+  --horizon-h: 500px;
+  --specimen-w: 476px;
+  --frame-max: 640px;
+  --hero-min-h: 680px;
+  --hero-max-h: 960px;
+  --brand-mark: 22px;
+  --blur-glass: 15px;
+  --blur-nav: 9px;
+  --blur-caption: 10px;
+  --stroke: 1px;
+
+  /* ---------- Radius ---------- */
+  --radius-link: 4px;
+  --radius-control: 8px;
+  --radius-float: 12px;
+  --radius-glass: 16px;
+  --radius-frame: 24px;
+  --radius-capsule: 50.5px;
+  --radius-round: 9999px;
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-button: 0.15s;
+  --dur-text: 0.2s;
+  --dur-nav: 0.25s;
+  --dur-state: 0.6s;
+}
+
+/* Mobile type and spacing (DESIGN.md › Project notes) */
+@media (max-width: 767px) {
+  :root {
+    --wide-pad: 20px;
+    --pair-pad: 20px;
+    --text-product-display: 36px;
+    --text-heading: 32px;
+    --text-hero-promise: 28px;
+    --text-identity: 22px;
+    --space-200: 112px;
+    --space-128: 48px;
+    --space-80: 20px;
+    --invite-h: 640px;
+    --invite-inset: 12px;
+    --horizon-h: 320px;
+    --specimen-w: 320px;
+    --hero-min-h: 640px;
+  }
+}

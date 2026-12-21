@@ -1,0 +1,187 @@
+/* Design tokens from DESIGN.md (Arrakis — fieldwork meets cosmic machinery).
+   Font substitutes: Instrument Serif / Inter / Space Grotesk (see DESIGN.md › Project notes).
+   Every value used by styles.css lives here. */
+:root {
+  /* ---------- Colors · accent ---------- */
+  --color-flare: #e08a3c;
+  --color-ember: #c46a2a;
+  --color-dawn: #7993e2;
+  --color-twilight: #15203d;
+
+  /* ---------- Colors · neutral ---------- */
+  --color-cream: #fbf6ec;
+  --color-space: #030813;
+  --color-night: #1b1613;
+  --color-ink: #1a1714;
+  --color-glass: #1a1e28;
+  --color-glass-edge: #42464e;
+  --color-rule-dark: #54504e;
+  --color-muted-light: #a3a2a1;
+  --color-rule-mid: #b1aca6;
+  --color-rule-light: #dfd8d3;
+  --color-canvas: #fcf9f4;
+  --color-panel: #fdfaf6;
+  --color-white: #ffffff;
+
+  /* Project addition: sky of the pixel illustrations (img/pixel/invitacion.png) */
+  --color-pixel-sky: #0081c0;
+
+  /* ---------- Colors · alpha recipes ---------- */
+  --alpha-glass-fill: rgba(255, 255, 255, 0.09);
+  --alpha-glass-edge: rgba(255, 255, 255, 0.25);
+  --alpha-white-80: rgba(255, 255, 255, 0.8);
+  --alpha-white-60: rgba(255, 255, 255, 0.6);
+  --alpha-white-35: rgba(255, 255, 255, 0.35);
+  --alpha-white-15: rgba(255, 255, 255, 0.15);
+  --alpha-ink-80: rgba(26, 23, 20, 0.8);
+  --alpha-ink-60: rgba(26, 23, 20, 0.6);
+  --alpha-ink-42: rgba(26, 23, 20, 0.42);
+  --alpha-ink-08: rgba(26, 23, 20, 0.08);
+  --alpha-ink-0: rgba(26, 23, 20, 0);
+  --alpha-night-90: rgba(27, 22, 19, 0.9);
+  --alpha-night-0: rgba(27, 22, 19, 0);
+  --alpha-vignette: rgba(10, 8, 6, 0.8);
+  --alpha-vignette-0: rgba(10, 8, 6, 0);
+  --alpha-space-45: rgba(3, 8, 19, 0.45);
+  --alpha-ember-0: rgba(196, 106, 42, 0);
+  --alpha-flare-0: rgba(224, 138, 60, 0);
+  --alpha-dawn-0: rgba(121, 147, 226, 0);
+  --alpha-canvas-92: rgba(252, 249, 244, 0.92);
+  --color-field-edge: rgba(26, 23, 20, 0.55);
+
+  /* ---------- Font families ---------- */
+  --font-serif: "terraneSerif", "Instrument Serif", Georgia, serif;
+  --font-sans: "terraneSans", "Inter", Arial, sans-serif;
+  --font-label: "pxGrotesk", "Space Grotesk", Arial, sans-serif;
+
+  /* ---------- Type recipes ---------- */
+  --tracking-serif: -0.03em;
+  --tracking-label: 0.05em;
+  --tracking-compact: 0.01em;
+  --weight-light: 300;
+  --weight-regular: 400;
+
+  --text-display: 56px;          --leading-display: 0.98;
+  --text-heading-lg: 48px;       --leading-heading-lg: 1.05;
+  --text-reading: 48px;          --leading-reading: 1.48;
+  --text-heading: 40px;          --leading-heading: 1.1;
+  --text-heading-sm: 32px;       --leading-heading-sm: 1.15;
+  --text-manifesto: 28px;        --leading-manifesto: 1.15;
+  --text-value-title: 24px;      --leading-value-title: 1.2;
+  --text-body: 18px;             --leading-body: 1.5;
+  --text-body-compact: 16px;     --leading-body-compact: 1.5;
+  --text-action: 15px;           --leading-action: 18px;
+  --text-eyebrow: 12px;          --leading-eyebrow: 1;
+
+  /* ---------- Spacing ---------- */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-36: 36px;
+  --space-40: 40px;
+  --space-44: 44px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-120: 120px;
+  --space-144: 144px;
+  --space-160: 160px;
+  --space-200: 200px;
+
+  /* ---------- Containers ---------- */
+  --container-max: 1440px;
+  --gutter: 48px;
+  --hero-copy-max: 896px;
+  --hero-support-max: 616px;
+  --reading-max: 1024px;
+  --proof-max: 888px;
+  --technical-max: 1024px;
+  --footer-max: 888px;
+  --section-title-max: 342px;
+
+  /* ---------- Component sizes ---------- */
+  --nav-h: 86px;
+  --nav-rail-h: 56px;
+  --nav-rail-max: 1080px;
+  --control-h: 38px;
+  --control-pad-y: 9px;
+  --control-pad-x: 14px;
+  --field-h: 44px;
+  --hero-h: 835px;
+  --hero-min-h: 600px;
+  --band-h: 440px;
+  --band-close-h: 272px;
+  --photo-card-h: 534px;
+  --photo-card-wide: 640px;
+  --photo-card-narrow: 288px;
+  --tile-min-h: 302px;
+  --icon-sm: 16px;
+  --dot: 2px;
+  --dot-md: 6px;
+  --reticle: 14px;
+  --stroke-hair: 1px;
+  --stroke-mark: 1.5px;
+  --stroke-control: 2px;
+  --rule-pitch: 5px;
+  --rule-dash: 1.5px;
+  --blur-cloud: 60px;
+  /* Pixel illustrations (DESIGN.md › Project notes) */
+  --truck-w: 44px;
+  --truck-h: 22px;
+  --pause-truck-w: 360px;
+  --scene-band-h: 640px;
+  --horizon-h: 360px;
+
+  /* ---------- Radius ---------- */
+  --radius-control: 2px;
+  --radius-reticle: 3px;
+  --radius-panel: 8px;
+  --radius-tile: 12px;
+  --radius-round: 9999px;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 0.2s;
+  --dur-rail: 0.5s;
+  --dur-card: 0.7s;
+  --dur-drift-a: 50s;
+  --dur-drift-b: 70s;
+  --dur-drive: 40s;
+
+  /* ---------- Textures ---------- */
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity: 0.07;
+  --grain-opacity-strong: 0.12;
+}
+
+/* Mobile type and gutters (DESIGN.md › Project notes) */
+@media (max-width: 767px) {
+  :root {
+    --gutter: 20px;
+    --text-display: 40px;
+    --text-heading-lg: 36px;
+    --text-reading: 30px;
+    --text-heading: 32px;
+    --text-heading-sm: 26px;
+    --text-body: 17px;
+    --hero-h: 100svh;
+    --band-h: 400px;
+    --band-close-h: 320px;
+    --photo-card-h: 440px;
+    --photo-card-wide: 300px;
+    --photo-card-narrow: 200px;
+    --space-160: 96px;
+    --space-144: 88px;
+    --space-120: 72px;
+    --pause-truck-w: 240px;
+    --scene-band-h: 680px;
+    --horizon-h: 220px;
+  }
+}
