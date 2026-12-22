@@ -4,7 +4,7 @@
    serif fina, controles rectangulares de 2px, reglas punteadas.
    Todos los valores vienen de design-tokens.css.
    ========================================================= */
-@import url("design-tokens.css");
+@import url("design-tokens.css?v=2026122102");
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -221,7 +221,7 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
 }
 .brand-logo { display: block; height: var(--logo-h); width: auto; }
 
-.footer-logo { display: block; width: max-content; margin: 0 auto var(--space-64); }
+.footer-logo { display: block; width: max-content; margin: 0 0 var(--space-64); }  /* alineado con las columnas */
 .footer-logo img { display: block; height: var(--logo-footer-h); width: auto; }
 
 .site-nav { display: flex; align-items: center; gap: var(--space-40); }
@@ -1500,5 +1500,12 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
 }
 /* En móvil: abajo a la derecha, para no tapar el texto */
 @media (max-width: 767px) {
-  .contact-float { top: auto; bottom: var(--space-16); right: var(--space-12); transform: none; gap: var(--space-8); }
+  .contact-float {
+    top: auto; bottom: max(var(--space-16), env(safe-area-inset-bottom)); right: var(--space-16); transform: none;
+    transition: opacity var(--dur-fast) var(--ease-out), visibility var(--dur-fast);
+  }
+  /* Solo WhatsApp (llamar y correo están en el menú y en Contacto), y recién
+     al pasar el carrusel, para no tapar sus botones */
+  .contact-float-btn:not(.js-wa-link) { display: none; }
+  body:not(.past-hero) .contact-float { opacity: 0; visibility: hidden; }
 }
