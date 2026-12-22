@@ -164,8 +164,8 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
 }
 /* Control principal sobre papel: rectángulo tinta, texto crema */
 .btn-dark {
-  background-color: var(--color-white);
-  border-color: var(--color-white);
+  background-color: var(--color-primary-fill);
+  border-color: var(--color-primary-fill);
   color: var(--color-navy);
   font-weight: var(--weight-regular);
 }
@@ -219,14 +219,10 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
   display: inline-flex; align-items: center; gap: var(--space-12);
   text-decoration: none; color: inherit;
 }
-.brand-mark img { width: var(--truck-w); height: auto; image-rendering: pixelated; }
-.brand-text {
-  font-family: var(--font-serif);
-  font-size: var(--text-value-title); line-height: 1;
-  letter-spacing: var(--tracking-serif);
-  white-space: nowrap;
-}
-.brand-text span { color: var(--color-text-muted); }
+.brand-logo { display: block; height: var(--logo-h); width: auto; }
+
+.footer-logo { display: block; width: max-content; margin: 0 auto var(--space-64); }
+.footer-logo img { display: block; height: var(--logo-footer-h); width: auto; }
 
 .site-nav { display: flex; align-items: center; gap: var(--space-40); }
 .site-nav ul { display: flex; gap: var(--space-32); list-style: none; margin: 0; padding: 0; }
@@ -1474,8 +1470,8 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
   position: relative;
   display: inline-flex; align-items: center; justify-content: center;
   width: var(--fab-size); height: var(--fab-size);
-  background: var(--color-white); color: var(--color-navy);
-  border: var(--stroke-hair) solid var(--color-white);
+  background: var(--color-primary-fill); color: var(--color-navy);
+  border: var(--stroke-hair) solid var(--color-primary-fill);
   border-radius: var(--radius-dot);
   box-shadow: 0 var(--space-4) var(--space-16) var(--shadow-float);
   text-decoration: none;
@@ -1499,7 +1495,7 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
 }
 .contact-float-btn:focus-visible .contact-float-label { opacity: 1; transform: translate(0, -50%); }
 @media (hover: hover) {
-  .contact-float-btn:hover { background: var(--color-turquoise-light); border-color: var(--color-turquoise-light); }
+  .contact-float-btn:hover { background: var(--color-bark-light); border-color: var(--color-bark-light); }
   .contact-float-btn:hover .contact-float-label { opacity: 1; transform: translate(0, -50%); }
 }
 /* En móvil: abajo a la derecha, para no tapar el texto */

@@ -4,7 +4,7 @@ tarjetas de servicios (img/web/servicio-*.jpg, 4:3) y de la galería
 
 Parte de los originales en img/, recorta a 16:9 sin la marca de agua del
 teléfono y aplica un retoque de marketing: más contraste y color, sombras
-hacia el navy/turquesa de la marca y una viñeta suave.
+hacia los verdes de la marca (Forest Night / Pine Shadow) y una viñeta suave.
 
 Uso: python tools/generar-slides.py   (necesita Pillow)
 """
@@ -49,8 +49,8 @@ GALLERY = [
     ("galeria-cama-baja-noche", "photo_2026-12-21_18-00-27.jpg", (60, 0, 1536, 830)),
 ]
 
-NAVY = (11, 37, 69)
-TEAL = (14, 124, 134)
+NAVY = (11, 31, 23)   # Forest Night
+TEAL = (18, 55, 42)   # Pine Shadow
 
 
 def grade(img: Image.Image) -> Image.Image:
@@ -58,7 +58,7 @@ def grade(img: Image.Image) -> Image.Image:
     img = ImageEnhance.Color(img).enhance(1.18)
     img = img.filter(ImageFilter.UnsharpMask(radius=1.6, percent=60, threshold=3))
 
-    # Sombras teñidas hacia navy/turquesa (split-tone suave)
+    # Sombras teñidas hacia verde bosque (split-tone suave)
     lum = img.convert("L")
     shadows = lum.point(lambda v: int(max(0, 150 - v) * 0.55))
     tint = Image.new("RGB", img.size, TEAL)

@@ -4,7 +4,7 @@ Uso:  python tools/generar-pixel-art.py   (desde la raíz del proyecto; requiere
 
 - camion.png      Tracto verde con batea roja (como la flota real), sprite aislado.
 - invitacion.png  Cielo azul, cerros, camino y el camión: fondo de la invitación azul.
-- horizonte.png   Avenida nocturna entre árboles, cielo navy con brillo turquesa: horizonte de cierre.
+- horizonte.png   Avenida nocturna entre árboles, cielo verde bosque con brillo musgo: horizonte de cierre.
 - camion-ripio.png, camion-contenedor.png, camion-asfalto.png, camion-cama-baja.png,
   camion-escombros.png, camion-rampla.png
                   El mismo tracto con distintas cargas (mismo lienzo): los trabajos que
@@ -383,14 +383,14 @@ def invitation(sprite):
 
 
 def horizon():
-    """Avenida nocturna: cielo navy con brillo turquesa en el punto de fuga,
-    estrellas y luna; calza con el degradé navy → turquesa del sitio."""
+    """Avenida nocturna: cielo verde bosque con brillo musgo en el punto de fuga,
+    estrellas y luna; calza con el degradé verde bosque del sitio."""
     rnd = random.Random(21)
     W, H = 480, 167
     g = Grid(W, H)
     vx, vy = 240, 96
-    # del punto de fuga hacia afuera: brillo turquesa → navy (#0b2545 arriba = fondo del sitio)
-    sky = ["#7fded5", "#3fbfb4", "#1c9a96", "#0d6078", "#0f4c75", "#0c3a62", "#0b2545"]
+    # del punto de fuga hacia afuera: brillo musgo → verde bosque (#0b1f17 arriba = fondo del sitio)
+    sky = ["#c5e0a5", "#8fbf72", "#4d7c3f", "#2c5a35", "#12372a", "#0f2a20", "#0b1f17"]
     for y in range(vy + 2):
         for x in range(W):
             d = math.hypot((x - vx) / 250, (y - vy) / 120)
@@ -400,41 +400,41 @@ def horizon():
     for _ in range(120):
         x, y = rnd.randrange(W), rnd.randrange(0, vy - 20)
         if math.hypot((x - vx) / 250, (y - vy) / 120) > 0.62:
-            g.px(x, y, rnd.choice(["#f4fbfa", "#f4fbfa", "#bfeee9", "#7fded5"]))
+            g.px(x, y, rnd.choice(["#e9f5db", "#e9f5db", "#d6eabf", "#c5e0a5"]))
     # luna creciente
     mx, my = 292, 52  # baja: visible aunque el pie recorte el cielo
     for y in range(my - 7, my + 8):
         for x in range(mx - 7, mx + 8):
             if math.hypot(x - mx, y - my) <= 6.5 and math.hypot(x - mx - 4, y - my + 3) > 5.5:
-                g.px(x, y, "#f4fbfa")
+                g.px(x, y, "#e9f5db")
     # cerros lejanos en silueta
     for x in range(W):
         top = vy - 4 + 3 * math.sin(x / 19)
-        g.rect(x, int(top), 1, 8, "#174a5a")
+        g.rect(x, int(top), 1, 8, "#1a3f2c")
     # pasto nocturno, más claro cerca de la luz central
     for y in range(vy + 2, H):
         for x in range(W):
             d = abs(x - vx) / 240
-            g.px(x, y, ["#2f6f6a", "#255d5c", "#1c4a4f", "#153a44", "#0f2c3c"][min(4, int(d * 5.2))])
+            g.px(x, y, ["#3d6a34", "#30572c", "#244524", "#19351d", "#102718"][min(4, int(d * 5.2))])
     # avenida hacia el punto de fuga
-    g.poly([(vx - 2, vy + 2), (vx + 2, vy + 2), (vx + 120, H), (vx - 120, H)], "#22303d")
-    g.poly([(vx - 1, vy + 2), (vx + 1, vy + 2), (vx + 30, H), (vx - 30, H)], "#2b3a49")
+    g.poly([(vx - 2, vy + 2), (vx + 2, vy + 2), (vx + 120, H), (vx - 120, H)], "#2a2a22")
+    g.poly([(vx - 1, vy + 2), (vx + 1, vy + 2), (vx + 30, H), (vx - 30, H)], "#35342a")
     for y in range(vy + 4, H, 6):
         t = (y - vy) / (H - vy)
         g.rect(vx, y, 1, max(1, int(3 * t + 1)), "#f4e9b8")
     # bermas con reflejo turquesa
     for y in range(vy + 2, H):
         t = (y - vy) / (H - vy)
-        g.px(vx - 2 - int(118 * t), y, "#5fb3ad")
-        g.px(vx + 2 + int(118 * t), y, "#5fb3ad")
+        g.px(vx - 2 - int(118 * t), y, "#8fbf72")
+        g.px(vx + 2 + int(118 * t), y, "#8fbf72")
     # camión pequeño alejándose, con luces traseras
     g.rect(vx - 3, vy + 8, 6, 4, "#a63a28")
     g.rect(vx - 2, vy + 7, 4, 1, "#d9553b")
-    g.rect(vx - 3, vy + 12, 6, 1, "#0a1a24")
+    g.rect(vx - 3, vy + 12, 6, 1, "#0a1712")
     g.px(vx - 3, vy + 11, "#ff6b5a")
     g.px(vx + 2, vy + 11, "#ff6b5a")
     # masas de árboles en ambos bordes, más altas hacia afuera
-    pal = ["#1f5a5a", "#184a4f", "#123b44", "#0d2e3a", "#0a2230"]
+    pal = ["#2c5a35", "#21492b", "#183a23", "#112d1b", "#0b2115"]
     trees = []
     for side in (-1, 1):
         for i in range(70):
@@ -447,7 +447,7 @@ def horizon():
             trees.append((x, cy, r))
     for x, cy, r in trees:
         if rnd.random() < 0.3:
-            g.rect(int(x), int(cy + r * 0.6), 2, int(r * 1.4), "#0a1a24")
+            g.rect(int(x), int(cy + r * 0.6), 2, int(r * 1.4), "#0a1712")
     for x, cy, r in trees:
         leaf_cluster(g, x, cy, r, pal, rnd, 0.8)
     return g

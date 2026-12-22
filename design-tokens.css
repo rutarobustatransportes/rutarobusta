@@ -3,40 +3,49 @@
    (terraneSerif), Inter (terraneSans), Space Grotesk (pxGrotesk).
    Every value used by styles.css lives here. */
 :root {
-  /* Colors — palette from generalintelligencecompany.com-DESIGN.md
-     (see DESIGN.md › Project notes). Token names kept from Arrakis. */
+  /* Colors — paleta del cliente (dic 2026, ver DESIGN.md › Project notes):
+     Forest Night #0b1f17, Pine Shadow #12372a, Moss Glow #4d7c3f,
+     Moon Mist #e9f5db, Bark Brown #5a3e2b. Se conservan los nombres de
+     token anteriores (navy/teal/turquoise) remapeados a estos verdes. */
+  --color-forest-night: #0b1f17;
+  --color-pine-shadow: #12372a;
+  --color-moss-glow: #4d7c3f;
+  --color-moon-mist: #e9f5db;
+  --color-bark-brown: #5a3e2b;
+  --color-bark-light: #d4b08c;   /* Bark Brown aclarado: acentos legibles sobre fondo oscuro */
+  --color-bark-deep: #3a2a1d;    /* Bark Brown oscurecido: tramos cálidos del degradé */
   /* Accent */
-  --color-flare: #41a1cf;        /* Sky glass edge */
-  --color-ember: #0081c0;        /* Product sky */
-  --color-dawn: #a0d7d1;         /* Mint horizon */
-  --color-mint-soft: #d0ebe8;
-  --color-mint-wash: #e7f5f3;
+  --color-flare: #8a6a4f;        /* corteza clara (Bark Brown aclarado) */
+  --color-ember: #4d7c3f;        /* Moss Glow */
+  --color-dawn: #e9f5db;         /* Moon Mist */
+  --color-mint-soft: #dcedc8;
+  --color-mint-wash: #f1f8e8;
 
-  /* Navy y turquesa en degradé (pedido del cliente, ver DESIGN.md › Project notes) */
-  --color-navy: #0b2545;
-  --color-navy-mid: #0f4c75;
-  --color-teal: #0e7c86;         /* turquesa profundo: texto y fin de degradé bajo texto blanco */
-  --color-turquoise: #1fb5ac;
-  --color-turquoise-light: #7fded5;
-  --navy-35: rgba(11, 37, 69, 0.35);
-  --navy-12: rgba(11, 37, 69, 0.12);
-  --navy-08: rgba(11, 37, 69, 0.08);
-  --navy-0: rgba(11, 37, 69, 0);
-  --turquoise-35: rgba(31, 181, 172, 0.35);
-  --turquoise-18: rgba(31, 181, 172, 0.18);
-  --turquoise-10: rgba(31, 181, 172, 0.10);
-  --turquoise-0: rgba(31, 181, 172, 0);
+  /* Nombres históricos: navy = Forest Night, navy-mid = Pine Shadow, teal = Moss Glow */
+  --color-navy: #0b1f17;
+  --color-navy-mid: #12372a;
+  --color-teal: #4d7c3f;         /* Moss Glow: fin de degradé bajo texto blanco (4.9:1) */
+  --color-turquoise: #b88660;   /* brillo cálido (corteza) */
+  --color-turquoise-light: #c5e0a5;
+  --navy-35: rgba(11, 31, 23, 0.35);
+  --navy-12: rgba(11, 31, 23, 0.12);
+  --navy-08: rgba(11, 31, 23, 0.08);
+  --navy-0: rgba(11, 31, 23, 0);
+  --turquoise-35: rgba(184, 134, 96, 0.35);
+  --turquoise-18: rgba(184, 134, 96, 0.18);
+  --turquoise-10: rgba(184, 134, 96, 0.10);
+  --turquoise-0: rgba(184, 134, 96, 0);
   --grad-deep: linear-gradient(115deg, var(--color-navy) 0%, var(--color-navy-mid) 55%, var(--color-teal) 100%);
   --grad-band: linear-gradient(120deg, var(--color-navy) 0%, var(--color-navy-mid) 45%, var(--color-teal) 80%, var(--color-turquoise) 100%);
-  --grad-text: linear-gradient(100deg, var(--color-white) 0%, var(--color-white) 30%, var(--color-turquoise-light) 100%);
-  --grad-stripe: linear-gradient(90deg, var(--color-navy) 0%, var(--color-navy-mid) 35%, var(--color-teal) 70%, var(--color-turquoise) 100%);
+  --grad-text: linear-gradient(100deg, var(--color-moon-mist) 0%, var(--color-moon-mist) 30%, var(--color-bark-light) 100%);
+  --grad-stripe: linear-gradient(90deg, var(--color-moss-glow) 0%, var(--color-bark-brown) 40%, var(--color-bark-light) 75%, var(--color-moon-mist) 100%);
   --grad-wash-top: linear-gradient(180deg, var(--turquoise-10) 0%, var(--navy-0) 100%);
   --grad-panel: linear-gradient(160deg, var(--turquoise-18) 0%, var(--color-panel) 45%, var(--navy-35) 100%);
   /* Fondo de página: degradé a lo largo de todo el documento (cambia al hacer scroll)
      + capa fija diagonal como la banda de cierre */
   --grad-page: linear-gradient(180deg,
-      #0b2545 0%, #0f4c75 12%, #0d6078 24%, #0f4c75 36%, #0b2f55 48%,
-      #0f4c75 60%, #0d6078 72%, #0f4c75 84%, #0b2545 100%);
+      #0b1f17 0%, #12372a 12%, #2a2a1e 24%, #3a2a1d 36%, #12372a 48%,
+      #0b1f17 60%, #3a2a1d 72%, #2a2a1e 84%, #0b1f17 100%);
   --grad-page-glow:
       radial-gradient(ellipse 60% 55% at 100% 100%, var(--turquoise-35), var(--turquoise-0) 70%),
       radial-gradient(ellipse 55% 50% at 0% 0%, var(--navy-35), var(--navy-0) 70%);
@@ -46,27 +55,28 @@
 
   /* Neutral */
   --color-cream: #ffffff;        /* White: text on graphite, white bands */
-  --color-night: #1f1f29;        /* Graphite (under photos) */
-  --color-ink: #f4fbfa;          /* Tinta clara sobre el degradé navy → turquesa */
-  --color-button: #1f1f29;       /* Graphite action */
-  --color-button-edge: #282834;  /* Graphite edge */
-  --color-body: rgba(244, 251, 250, 0.86);
-  --color-muted: rgba(244, 251, 250, 0.72);
-  --color-rule-mid: rgba(244, 251, 250, 0.42);
-  --color-rule-light: rgba(244, 251, 250, 0.16);
-  --color-canvas: #0b2545;       /* Navy: base del degradé de página */
+  --color-night: #0b1f17;        /* Forest Night (bajo fotos) */
+  --color-ink: #e9f5db;          /* Moon Mist sobre el degradé verde bosque */
+  --color-button: #12372a;       /* Pine Shadow */
+  --color-button-edge: #1c4a2e;
+  --color-body: rgba(233, 245, 219, 0.86);
+  --color-muted: rgba(233, 245, 219, 0.72);
+  --color-rule-mid: rgba(233, 245, 219, 0.42);
+  --color-rule-light: rgba(233, 245, 219, 0.16);
+  --color-canvas: #0b1f17;       /* Forest Night: base del degradé de página */
   --color-panel: rgba(255, 255, 255, 0.06);  /* vidrio sobre el degradé */
   --color-white: #ffffff;
+  --color-primary-fill: var(--color-moon-mist);  /* botón principal: Moon Mist con texto Forest Night */
 
   /* Alpha recipes (ink / white / light) */
-  --ink-80: rgba(244, 251, 250, 0.8);
-  --ink-60: rgba(244, 251, 250, 0.6);
-  --ink-55: rgba(244, 251, 250, 0.55);
-  --ink-20: rgba(244, 251, 250, 0.2);
-  --ink-08: rgba(244, 251, 250, 0.08);
-  --ink-04: rgba(244, 251, 250, 0.04);
-  --night-70: rgba(31, 31, 41, 0.7);
-  --night-0: rgba(31, 31, 41, 0);
+  --ink-80: rgba(233, 245, 219, 0.8);
+  --ink-60: rgba(233, 245, 219, 0.6);
+  --ink-55: rgba(233, 245, 219, 0.55);
+  --ink-20: rgba(233, 245, 219, 0.2);
+  --ink-08: rgba(233, 245, 219, 0.08);
+  --ink-04: rgba(233, 245, 219, 0.04);
+  --night-70: rgba(11, 31, 23, 0.7);
+  --night-0: rgba(11, 31, 23, 0);
   --white-90: rgba(255, 255, 255, 0.9);
   --white-80: rgba(255, 255, 255, 0.8);
   --white-60: rgba(255, 255, 255, 0.6);
@@ -74,25 +84,25 @@
   --white-24: rgba(255, 255, 255, 0.24);
   --white-12: rgba(255, 255, 255, 0.12);
   --white-0: rgba(255, 255, 255, 0);
-  --canvas-92: rgba(11, 37, 69, 0.82);
-  --canvas-0: rgba(11, 37, 69, 0);
+  --canvas-92: rgba(11, 31, 23, 0.82);
+  --canvas-0: rgba(11, 31, 23, 0);
   --cream-90: rgba(255, 255, 255, 0.9);
   --cream-0: rgba(255, 255, 255, 0);
-  --flare-55: rgba(65, 161, 207, 0.55);
-  --flare-0: rgba(65, 161, 207, 0);
-  --ember-40: rgba(0, 129, 192, 0.4);
-  --ember-0: rgba(0, 129, 192, 0);
-  --dawn-28: rgba(160, 215, 209, 0.28);
-  --dawn-12: rgba(160, 215, 209, 0.12);
-  --dawn-0: rgba(160, 215, 209, 0);
+  --flare-55: rgba(90, 62, 43, 0.55);
+  --flare-0: rgba(90, 62, 43, 0);
+  --ember-40: rgba(77, 124, 63, 0.4);
+  --ember-0: rgba(77, 124, 63, 0);
+  --dawn-28: rgba(233, 245, 219, 0.28);
+  --dawn-12: rgba(233, 245, 219, 0.12);
+  --dawn-0: rgba(233, 245, 219, 0);
 
   /* Semantic roles */
   --color-text: var(--color-ink);
   --color-text-muted: var(--color-muted);
   --color-text-support: var(--color-body);
   --color-field-edge: var(--ink-55);
-  --color-accent-text: var(--color-turquoise-light);  /* eyebrows e índices sobre fondo oscuro */
-  --shadow-float: rgba(3, 12, 26, 0.35);
+  --color-accent-text: var(--color-bark-light);  /* eyebrows e índices: corteza clara sobre fondo oscuro */
+  --shadow-float: rgba(3, 10, 7, 0.35);
   --color-hairline: var(--color-rule-light);
 
   /* Font families (substitutes, see DESIGN.md › Project notes) */
@@ -165,21 +175,21 @@
   --slide-copy-max: 760px;
   --slide-zoom: 1.08;
   /* Degradés navy bajo los títulos del carrusel */
-  --grad-slide-side: linear-gradient(90deg, rgba(11, 37, 69, 0.86) 0%, rgba(11, 37, 69, 0.55) 38%, rgba(11, 37, 69, 0) 70%);
-  --grad-slide-base: linear-gradient(0deg, rgba(11, 37, 69, 0.85) 0%, rgba(11, 37, 69, 0) 45%);
+  --grad-slide-side: linear-gradient(90deg, rgba(11, 31, 23, 0.86) 0%, rgba(11, 31, 23, 0.55) 38%, rgba(11, 31, 23, 0) 70%);
+  --grad-slide-base: linear-gradient(0deg, rgba(11, 31, 23, 0.85) 0%, rgba(11, 31, 23, 0) 45%);
   /* Tarjetas de servicios */
-  --grad-card: linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(11, 37, 69, 0.45) 100%);
+  --grad-card: linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(11, 31, 23, 0.45) 100%);
   --grad-card-glow: radial-gradient(ellipse 90% 60% at 50% 100%, var(--turquoise-35), var(--turquoise-0) 70%);
-  --grad-card-photo: linear-gradient(0deg, rgba(11, 37, 69, 0.85) 0%, rgba(11, 37, 69, 0) 45%);
-  --shadow-card: 0 18px 40px -18px rgba(3, 12, 26, 0.6);
-  --shadow-card-hover: 0 30px 60px -20px rgba(3, 12, 26, 0.75), 0 0 0 1px var(--turquoise-35);
+  --grad-card-photo: linear-gradient(0deg, rgba(11, 31, 23, 0.85) 0%, rgba(11, 31, 23, 0) 45%);
+  --shadow-card: 0 18px 40px -18px rgba(3, 10, 7, 0.6);
+  --shadow-card-hover: 0 30px 60px -20px rgba(3, 10, 7, 0.75), 0 0 0 1px var(--turquoise-35);
   --text-card-num: 44px;
   /* Cotización rápida */
-  --grad-quick: linear-gradient(125deg, var(--color-navy) 0%, var(--color-navy-mid) 55%, var(--color-teal) 100%);
+  --grad-quick: linear-gradient(125deg, var(--color-forest-night) 0%, var(--color-bark-deep) 55%, var(--color-bark-brown) 100%);
   --grad-quick-glow:
       radial-gradient(ellipse 55% 70% at 85% 30%, var(--turquoise-35), var(--turquoise-0) 70%),
       radial-gradient(ellipse 40% 50% at 0% 100%, var(--flare-55), var(--flare-0) 70%);
-  --shadow-chat: 0 40px 80px -24px rgba(3, 12, 26, 0.8), 0 0 0 1px var(--white-24);
+  --shadow-chat: 0 40px 80px -24px rgba(3, 10, 7, 0.8), 0 0 0 1px var(--white-24);
   --chat-pattern: radial-gradient(circle at 1px 1px, var(--navy-08) 1px, transparent 1.5px) 0 0 / 14px 14px;
   --chat-body-min: 150px;
   --chat-input-min: 76px;
@@ -189,12 +199,12 @@
   /* Galería */
   --bento-row: 240px;
   --bento-row-mobile: 170px;
-  --grad-bento: linear-gradient(0deg, rgba(11, 37, 69, 0.88) 0%, rgba(11, 37, 69, 0.25) 40%, rgba(11, 37, 69, 0) 60%);
-  --turquoise-light-60: rgba(127, 222, 213, 0.6);
-  --lightbox-backdrop: rgba(6, 20, 40, 0.92);
+  --grad-bento: linear-gradient(0deg, rgba(11, 31, 23, 0.88) 0%, rgba(11, 31, 23, 0.25) 40%, rgba(11, 31, 23, 0) 60%);
+  --turquoise-light-60: rgba(197, 224, 165, 0.6);
+  --lightbox-backdrop: rgba(5, 15, 11, 0.92);
   --space-96: 96px;
-  --grad-slide-top: linear-gradient(180deg, rgba(11, 37, 69, 0.85) 0%, rgba(11, 37, 69, 0.4) 45%, rgba(11, 37, 69, 0) 65%), linear-gradient(0deg, rgba(11, 37, 69, 0.7) 0%, rgba(11, 37, 69, 0) 22%);
-  --grad-slide-mobile: linear-gradient(0deg, rgba(11, 37, 69, 0.95) 0%, rgba(11, 37, 69, 0.7) 45%, rgba(11, 37, 69, 0.1) 80%);
+  --grad-slide-top: linear-gradient(180deg, rgba(11, 31, 23, 0.85) 0%, rgba(11, 31, 23, 0.4) 45%, rgba(11, 31, 23, 0) 65%), linear-gradient(0deg, rgba(11, 31, 23, 0.7) 0%, rgba(11, 31, 23, 0) 22%);
+  --grad-slide-mobile: linear-gradient(0deg, rgba(11, 31, 23, 0.95) 0%, rgba(11, 31, 23, 0.7) 45%, rgba(11, 31, 23, 0.1) 80%);
   --nav-h: 86px;
   --control-h: 38px;
   --control-pad: 9px 14px;
@@ -204,6 +214,8 @@
   --tile-art-h: 120px;
   --band-h: 440px;
   --icon-sm: 16px;
+  --logo-h: 64px;         /* logo en el encabezado (--nav-h 86px) */
+  --logo-footer-h: 128px;
   --fab-size: 52px;       /* botones de contacto flotantes */
   --fab-icon: 22px;
   --dot: 6px;
@@ -280,6 +292,8 @@
     --section-lg: 96px;
     --band-h: 400px;
     --fab-size: 44px;
+    --logo-h: 52px;
+    --logo-footer-h: 104px;
     --fab-icon: 20px;
     --horizon-h: 200px;
     --route-truck-w: 68px;
