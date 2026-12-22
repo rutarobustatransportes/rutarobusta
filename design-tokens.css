@@ -157,8 +157,8 @@
 
   /* Component sizes */
   --control-h-lg: 48px;
-  --slider-h: min(calc(100svh - var(--nav-h) - var(--space-24)), 820px);
-  --slider-h-mobile: min(calc(100svh - var(--nav-h) - var(--space-16)), 720px);
+  --slider-h: calc(100svh - var(--nav-h));
+  --slider-h-mobile: calc(100svh - var(--nav-h));
   --slider-min-h: 560px;
   --slider-nav-h: 64px;
   --slider-stops-max: 760px;

@@ -420,10 +420,43 @@
   var routeDiagram = document.querySelector('.route-diagram');
   if (routeDiagram && 'IntersectionObserver' in window && !reduceMotion) {
     document.documentElement.classList.add('js');
+
+    /* El camión sigue la curva de la carretera. El reloj es la animación CSS
+       route-run (así queda en sincronía con la estela, los pulsos y las cargas):
+       avanza durante el 85 % del ciclo y se inclina con la pendiente. */
+    var routeLine = routeDiagram.querySelector('.dg-center');
+    var routeCar = routeDiagram.querySelector('.route-run-car');
+    var routeFrame = null;
+    var routeLen = routeLine && routeLine.getTotalLength ? routeLine.getTotalLength() : 0;
+    var ROUTE_W = 1024, ROUTE_H = 220, ROUTE_TILT = 0.6;
+
+    function placeTruck(s) {
+      var at = s * routeLen;
+      var p = routeLine.getPointAtLength(at);
+      var a = routeLine.getPointAtLength(Math.max(0, at - 4));
+      var b = routeLine.getPointAtLength(Math.min(routeLen, at + 4));
+      var angle = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI * ROUTE_TILT;
+      routeCar.style.left = (p.x / ROUTE_W * 100) + '%';
+      routeCar.style.top = (p.y / ROUTE_H * 100) + '%';
+      routeCar.style.transform = 'rotate(' + angle.toFixed(2) + 'deg)';
+    }
+    function driveTruck() {
+      var anim = routeCar.getAnimations()[0];
+      var progress = anim ? anim.effect.getComputedTiming().progress : 0;
+      placeTruck(Math.min((progress || 0) / 0.85, 1));
+      routeFrame = requestAnimationFrame(driveTruck);
+    }
+    function setTruckRunning(on) {
+      if (!routeLen || !routeCar.getAnimations) return;
+      if (on && routeFrame === null) routeFrame = requestAnimationFrame(driveTruck);
+      if (!on && routeFrame !== null) { cancelAnimationFrame(routeFrame); routeFrame = null; }
+    }
+
     var routeObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) routeDiagram.classList.add('is-drawn');
         routeDiagram.classList.toggle('is-live', entry.isIntersecting);
+        setTruckRunning(entry.isIntersecting);
       });
     }, { threshold: 0.4 });
     routeObserver.observe(routeDiagram);

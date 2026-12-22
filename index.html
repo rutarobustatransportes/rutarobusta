@@ -11,11 +11,11 @@
   <meta property="og:description" content="Transporte de carga pesada y soporte para faenas de Norte a Sur. Cotiza por WhatsApp.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CL">
-  <meta property="og:image" content="img/web/slide-asfalto.jpg">
+  <meta property="og:image" content="img/web/slide-asfalto.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400&family=Space+Grotesk:wght@400&display=swap">
-  <link rel="preload" as="image" href="img/web/slide-asfalto.jpg">
+  <link rel="preload" as="image" href="img/web/slide-asfalto.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -54,11 +54,10 @@
 
     <!-- ===================== PRIMERA PANTALLA: carrusel de fotos con títulos ===================== -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
         <div class="slider" id="slider" aria-roledescription="carrusel" aria-label="Ruta Robusta en terreno">
           <div class="slides" aria-live="off">
             <article class="slide is-active" aria-roledescription="diapositiva" aria-label="1 de 4">
-              <img src="img/web/slide-asfalto.jpg" alt="Tracto verde de Ruta Robusta descargando asfalto con su batea en una obra de pavimentación" width="1600" height="900" fetchpriority="high" style="--focus: 30% 50%">
+              <img src="img/web/slide-asfalto.png" alt="Tracto verde de Ruta Robusta descargando asfalto con su batea en una obra de pavimentación" width="1600" height="900" fetchpriority="high" style="--focus: 30% 50%">
               <div class="slide-copy">
                 <p class="eyebrow">Áridos · Asfalto · Escombros</p>
                 <h1 id="hero-title">Movemos tu carga pesada, de Norte a Sur</h1>
@@ -125,7 +124,6 @@
             </div>
           </div>
         </div>
-      </div>
     </section>
 
     <!-- La ruta: los cuatro servicios como paradas sobre la línea central -->
@@ -332,11 +330,6 @@
 
           <!-- Diagrama de la ruta: un plano en perspectiva con tres paradas -->
           <div class="route-diagram">
-            <ol class="route" aria-label="Cobertura Norte a Sur">
-              <li><strong>Norte</strong></li>
-              <li><strong>Centro</strong></li>
-              <li><strong>Sur</strong></li>
-            </ol>
             <div class="route-map">
               <svg viewBox="0 0 1024 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                 <defs>
@@ -347,38 +340,38 @@
                 </defs>
                 <!-- Resplandor turquesa bajo el camino -->
                 <ellipse class="dg-glow" cx="512" cy="150" rx="470" ry="60" fill="url(#dg-glow-grad)"/>
-                <!-- El camino: plano en perspectiva con su sombra, carriles y travesaños -->
-                <g class="dg-plane">
-                  <path class="dg-faint" d="M60 196 L240 136 H964 L784 196 Z"/>
-                  <path d="M60 170 L240 110 H964 L784 170 Z"/>
+                <!-- La cordillera de fondo, en línea fina -->
+                <path class="dg-andes" d="M0 96 L44 67 L61 85 L102 64 L118 98 L166 60 L187 96 L238 45 L265 85 L316 49 L344 90 L375 44 L414 99 L442 62 L481 84 L522 66 L553 86 L584 85 L610 85 L656 57 L674 95 L712 57 L728 99 L761 81 L788 85 L836 60 L870 93 L899 52 L925 82 L951 60 L982 93 L1024 56"/>
+                <!-- La carretera: una cinta que sube y baja, con su sombra y sus bordes -->
+                <g class="dg-road">
+                  <path class="dg-faint" d="M40 172 H150 C240 172 270 134 340 134 C410 134 440 161 512 161 C584 161 614 188 684 188 C754 188 784 150 874 150 H984"/>
+                  <path class="dg-asphalt" d="M40 143 H150 C240 143 270 105 340 105 C410 105 440 132 512 132 C584 132 614 159 684 159 C754 159 784 121 874 121 H984 L984 137 H874 C784 137 754 175 684 175 C614 175 584 148 512 148 C440 148 410 121 340 121 C270 121 240 159 150 159 H40 Z"/>
+                  <path d="M40 143 H150 C240 143 270 105 340 105 C410 105 440 132 512 132 C584 132 614 159 684 159 C754 159 784 121 874 121 H984"/>
+                  <path d="M40 159 H150 C240 159 270 121 340 121 C410 121 440 148 512 148 C584 148 614 175 684 175 C754 175 784 137 874 137 H984"/>
                 </g>
-                <g class="dg-grid">
-                  <path d="M150 170 L330 110 M240 170 L420 110 M330 170 L510 110 M420 170 L600 110 M510 170 L690 110 M600 170 L780 110 M690 170 L870 110"/>
-                </g>
-                <g class="dg-lanes">
-                  <path d="M105 155 H829"/>
-                  <path d="M195 125 H919"/>
-                </g>
-                <path class="dg-center" d="M150 140 H874"/>
+                <!-- Línea central: el recorrido del camión (x 150 → 874) -->
+                <path class="dg-center" d="M150 150 C240 150 270 112 340 112 C410 112 440 139 512 139 C584 139 614 166 684 166 C754 166 784 128 874 128"/>
                 <!-- Tramo recorrido: se rellena al paso del camión -->
-                <path class="dg-trail" d="M150 140 H874" pathLength="1"/>
-                <!-- Una parada por grupo: poste + puntos + pulso de llegada -->
+                <path class="dg-trail" d="M150 150 C240 150 270 112 340 112 C410 112 440 139 512 139 C584 139 614 166 684 166 C754 166 784 128 874 128" pathLength="1"/>
+                <!-- Una parada por grupo: poste + puntos + pulso de llegada
+                     (cada una está donde pasa el camión al 2,5 %, 42,5 % y 82,5 % del ciclo) -->
                 <g class="dg-stop dg-node dg-dot">
-                  <circle class="dg-pulse" cx="171" cy="140" r="14"/>
-                  <path d="M171 140 V40"/><circle cx="171" cy="140" r="4"/><circle cx="171" cy="40" r="2"/>
+                  <circle class="dg-pulse" cx="172" cy="149" r="14"/>
+                  <path d="M172 149 V40"/><circle cx="172" cy="149" r="4"/><circle cx="172" cy="40" r="2"/>
                 </g>
                 <g class="dg-stop dg-node dg-dot">
-                  <circle class="dg-pulse" cx="512" cy="140" r="14"/>
-                  <path d="M512 140 V40"/><circle cx="512" cy="140" r="4"/><circle cx="512" cy="40" r="2"/>
+                  <circle class="dg-pulse" cx="512" cy="139" r="14"/>
+                  <path d="M512 139 V40"/><circle cx="512" cy="139" r="4"/><circle cx="512" cy="40" r="2"/>
                 </g>
                 <g class="dg-stop dg-node dg-dot">
-                  <circle class="dg-pulse" cx="853" cy="140" r="14"/>
-                  <path d="M853 140 V40"/><circle cx="853" cy="140" r="4"/><circle cx="853" cy="40" r="2"/>
+                  <circle class="dg-pulse" cx="852" cy="129" r="14"/>
+                  <path d="M852 129 V40"/><circle cx="852" cy="129" r="4"/><circle cx="852" cy="40" r="2"/>
                 </g>
               </svg>
-              <!-- El camión recorre la línea central (x 150 → 874 del viewBox) y en el
-                   camino va cambiando de trabajo: ripio, contenedor, asfalto, cama baja,
-                   escombros y rampla plana (styles.css › route-load-*) -->
+              <!-- El camión sigue la curva de la línea central (main.js › Cobertura),
+                   inclinándose en las subidas y bajadas, y en el camino va cambiando de
+                   trabajo: ripio, contenedor, asfalto, cama baja, escombros y rampla plana
+                   (styles.css › route-load-*) -->
               <div class="route-run" aria-hidden="true">
                 <div class="route-run-car">
                   <div class="route-truck">

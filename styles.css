@@ -286,13 +286,13 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
 }
 
 /* ---------- Primera pantalla: carrusel con títulos sobre las fotos ---------- */
-.hero { padding-top: var(--space-8); }
-
+/* El carrusel ocupa todo el ancho; el texto se alinea con el contenido de la página */
 .slider {
+  --slide-edge: max(var(--gutter), calc((100% - var(--container-max)) / 2 + var(--gutter)));
   position: relative;
+  width: 100%;
   height: var(--slider-h);
   min-height: var(--slider-min-h);
-  border-radius: var(--radius-panel);
   overflow: hidden;
   background: var(--color-navy);
   isolation: isolate;
@@ -320,7 +320,7 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
 
 .slide-copy {
   position: absolute; z-index: 2;
-  left: var(--space-64); bottom: calc(var(--slider-nav-h) + var(--space-48));
+  left: var(--slide-edge); bottom: calc(var(--slider-nav-h) + var(--space-48));
   max-width: var(--slide-copy-max);
 }
 /* Foto con el motivo abajo: el texto sube al cielo (solo pantallas anchas) */
@@ -361,7 +361,7 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
 
 /* Controles: las diapositivas son paradas sobre una línea de ruta */
 .slider-nav {
-  position: absolute; z-index: 3; left: var(--space-64); right: var(--space-32); bottom: var(--space-24);
+  position: absolute; z-index: 3; left: var(--slide-edge); right: var(--slide-edge); bottom: var(--space-24);
   display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-24);
 }
 .slider-stops {
@@ -890,20 +890,11 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
 
 .route-diagram { max-width: var(--technical-max); margin: var(--space-120) auto 0; }
 .route-diagram svg { width: 100%; height: auto; aspect-ratio: 1024 / 220; overflow: visible; }
-.route {
-  list-style: none; margin: 0 0 var(--space-12); padding: 0;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  text-align: center;
-}
-.route strong {
-  font-family: var(--font-serif);
-  font-weight: var(--weight-regular);
-  font-size: var(--text-heading-sm); line-height: var(--leading-heading-sm);
-  letter-spacing: var(--tracking-serif);
-}
 
-.dg-plane path { fill: var(--ink-04); stroke: var(--ink-55); stroke-width: var(--stroke-hair); vector-effect: non-scaling-stroke; }
-.dg-plane .dg-faint { fill: none; stroke: var(--ink-20); }
+.dg-road path { fill: none; stroke: var(--ink-55); stroke-width: var(--stroke-hair); vector-effect: non-scaling-stroke; }
+.dg-road .dg-asphalt { fill: var(--ink-08); stroke: none; }
+.dg-road .dg-faint { stroke: var(--ink-20); }
+.dg-andes { fill: none; stroke: var(--ink-20); stroke-width: var(--stroke-hair); stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .dg-center {
   fill: none; stroke: var(--color-ink); stroke-width: var(--stroke-hair);
   stroke-dasharray: 1.5 3.5; vector-effect: non-scaling-stroke;
@@ -916,42 +907,41 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
     clip-path: inset(0 100% 0 0) view-box;
     transition: clip-path var(--dur-reticle) var(--ease-std);
   }
-  .js .route-diagram .dg-stop,
-  .js .route-diagram .route li {
+  .js .route-diagram .dg-stop {
     opacity: 0;
     transform: translateY(var(--space-4));
     transition: opacity var(--dur-veil) var(--ease-out), transform var(--dur-veil) var(--ease-out);
   }
   /* Cada parada aparece cuando la línea llega a ella
-     (los <g> 1–3 son plano, travesaños y carriles; las paradas son el 4, 5 y 6) */
-  .js .route-diagram .dg-stop:nth-of-type(4), .js .route-diagram .route li:nth-child(1) { transition-delay: var(--draw-stop-1); }
-  .js .route-diagram .dg-stop:nth-of-type(5), .js .route-diagram .route li:nth-child(2) { transition-delay: var(--draw-stop-2); }
-  .js .route-diagram .dg-stop:nth-of-type(6), .js .route-diagram .route li:nth-child(3) { transition-delay: var(--draw-stop-3); }
+     (el <g> 1 es la carretera; las paradas son el 2, 3 y 4) */
+  .js .route-diagram .dg-stop:nth-of-type(2) { transition-delay: var(--draw-stop-1); }
+  .js .route-diagram .dg-stop:nth-of-type(3) { transition-delay: var(--draw-stop-2); }
+  .js .route-diagram .dg-stop:nth-of-type(4) { transition-delay: var(--draw-stop-3); }
 
   .js .route-diagram.is-drawn .dg-center { clip-path: inset(0 0 0 0) view-box; }
-  .js .route-diagram.is-drawn .dg-stop,
-  .js .route-diagram.is-drawn .route li { opacity: 1; transform: none; }
+  .js .route-diagram.is-drawn .dg-stop { opacity: 1; transform: none; }
 
   /* Bucle: el camión recorre Norte → Sur, deja una estela y cada parada pulsa a su paso.
      Todo comparte --dur-route y --route-start, así que queda sincronizado.
      Solo corre mientras la sección está en pantalla (.is-live). */
   .js .route-diagram .route-truck { opacity: 0; }
+  /* route-run es solo el reloj: main.js lee su avance y ubica el camión sobre la curva */
   .js .route-diagram.is-drawn .route-run-car { animation: route-run var(--dur-route) linear var(--route-start) infinite both; }
   .js .route-diagram.is-drawn .route-truck   { animation: route-truck-fade var(--dur-route) linear var(--route-start) infinite both; }
   .js .route-diagram.is-drawn .dg-trail      { animation: route-trail var(--dur-route) linear var(--route-start) infinite both; }
   .js .route-diagram.is-drawn .dg-pulse      { animation: route-pulse var(--dur-route) var(--ease-out) infinite both; }
   /* El camión avanza durante el 85 % del ciclo: Norte al 2,5 %, Centro al 42,5 %, Sur al 82,5 % */
-  .js .route-diagram.is-drawn .dg-stop:nth-of-type(4) .dg-pulse { animation-delay: calc(var(--route-start) + var(--dur-route) * 0.025); }
-  .js .route-diagram.is-drawn .dg-stop:nth-of-type(5) .dg-pulse { animation-delay: calc(var(--route-start) + var(--dur-route) * 0.425); }
-  .js .route-diagram.is-drawn .dg-stop:nth-of-type(6) .dg-pulse { animation-delay: calc(var(--route-start) + var(--dur-route) * 0.825); }
+  .js .route-diagram.is-drawn .dg-stop:nth-of-type(2) .dg-pulse { animation-delay: calc(var(--route-start) + var(--dur-route) * 0.025); }
+  .js .route-diagram.is-drawn .dg-stop:nth-of-type(3) .dg-pulse { animation-delay: calc(var(--route-start) + var(--dur-route) * 0.425); }
+  .js .route-diagram.is-drawn .dg-stop:nth-of-type(4) .dg-pulse { animation-delay: calc(var(--route-start) + var(--dur-route) * 0.825); }
   .js .route-diagram:not(.is-live) .route-run-car,
   .js .route-diagram:not(.is-live) .route-truck,
   .js .route-diagram:not(.is-live) .dg-trail,
   .js .route-diagram:not(.is-live) .dg-pulse { animation-play-state: paused; }
 }
 @keyframes route-run {
-  0%        { transform: translateX(0); }
-  85%, 100% { transform: translateX(100%); }
+  from { --route-clock: 0; }
+  to   { --route-clock: 1; }
 }
 @keyframes route-truck-fade {
   0%        { opacity: 0; }
@@ -971,18 +961,9 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
 /* Escenario del camino */
 .route-map {
   position: relative;
-  /* Geometría del viewBox 1024 × 220: la línea central va de x 150 a 874, a la altura y 140 */
-  --run-left: calc(150 / 1024 * 100%);
-  --run-width: calc(724 / 1024 * 100%);
-  --run-y: calc(140 / 220 * 100%);
 }
 .dg-glow-stop { stop-color: var(--color-turquoise); stop-opacity: 0.35; }
 .dg-glow-stop--end { stop-opacity: 0; }
-.dg-grid path { fill: none; stroke: var(--ink-08); stroke-width: var(--stroke-hair); vector-effect: non-scaling-stroke; }
-.dg-lanes path {
-  fill: none; stroke: var(--ink-20); stroke-width: var(--stroke-hair);
-  stroke-dasharray: 10 14; vector-effect: non-scaling-stroke;
-}
 .dg-trail {
   fill: none; stroke: var(--color-turquoise-light); stroke-width: var(--stroke-strong);
   stroke-linecap: round;
@@ -996,12 +977,19 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
   opacity: 0;
 }
 .route-run {
-  position: absolute;
-  left: var(--run-left); width: var(--run-width);
-  top: var(--run-y); height: 0;
+  position: absolute; inset: 0;
   pointer-events: none;
 }
-.route-run-car { width: 100%; height: 0; will-change: transform; }
+/* Punto del camión sobre la línea central, en % del viewBox 1024 × 220.
+   Quieto (sin JS o con movimiento reducido) queda al inicio, en (150, 150);
+   en movimiento main.js lo mueve por la curva y lo inclina según la pendiente. */
+.route-run-car {
+  position: absolute;
+  left: calc(150 / 1024 * 100%); top: calc(150 / 220 * 100%);
+  width: 0; height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
 /* Camión centrado sobre el punto, con las ruedas sobre la línea (el sprite tiene 1 px de margen) */
 .route-truck {
   position: absolute;
@@ -1082,9 +1070,6 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
   .route-diagram { margin-top: var(--space-64); }
   .tiles { grid-template-columns: 1fr; }
   .tile { min-height: 0; }
-}
-@media (max-width: 767px) {
-  .route strong { font-size: var(--text-value-title); }
 }
 
 /* ---------- Galería: mosaico (bento) + visor ---------- */
