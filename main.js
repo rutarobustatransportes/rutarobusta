@@ -368,7 +368,6 @@
   if (lightbox && photos.length && typeof lightbox.showModal === 'function') {
     var lbImg = lightbox.querySelector('.lightbox-img');
     var lbTitle = lightbox.querySelector('.lightbox-title');
-    var lbCount = lightbox.querySelector('.lightbox-count');
     var shown = 0;
     var opener = null;
 
@@ -378,7 +377,6 @@
       lbImg.src = src.currentSrc || src.src;
       lbImg.alt = src.alt;
       lbTitle.textContent = photos[shown].querySelector('.bento-title').textContent;
-      lbCount.textContent = '/' + String(shown + 1).padStart(2, '0') + ' de ' + String(photos.length).padStart(2, '0');
       lbImg.classList.remove('is-swap'); void lbImg.offsetWidth; lbImg.classList.add('is-swap');
     };
 

@@ -113,10 +113,10 @@
           <!-- Controles: las diapositivas como paradas de una ruta -->
           <div class="slider-nav">
             <ol class="slider-stops" aria-label="Elegir diapositiva">
-              <li><button type="button" aria-current="true"><span class="idx">/0.1</span><span class="stop-label">Áridos y asfalto</span><span class="stop-bar" aria-hidden="true"></span></button></li>
-              <li><button type="button"><span class="idx">/0.2</span><span class="stop-label">En ruta</span><span class="stop-bar" aria-hidden="true"></span></button></li>
-              <li><button type="button"><span class="idx">/0.3</span><span class="stop-label">Cama baja</span><span class="stop-bar" aria-hidden="true"></span></button></li>
-              <li><button type="button"><span class="idx">/0.4</span><span class="stop-label">Flota</span><span class="stop-bar" aria-hidden="true"></span></button></li>
+              <li><button type="button" aria-current="true"><span class="stop-label">Áridos y asfalto</span><span class="stop-bar" aria-hidden="true"></span></button></li>
+              <li><button type="button"><span class="stop-label">En ruta</span><span class="stop-bar" aria-hidden="true"></span></button></li>
+              <li><button type="button"><span class="stop-label">Cama baja</span><span class="stop-bar" aria-hidden="true"></span></button></li>
+              <li><button type="button"><span class="stop-label">Flota</span><span class="stop-bar" aria-hidden="true"></span></button></li>
             </ol>
             <div class="slider-arrows">
               <button class="slider-btn" type="button" data-dir="-1" aria-label="Diapositiva anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
@@ -132,10 +132,10 @@
     <nav class="container stops" aria-label="Acceso rápido a servicios">
       <img class="stops-truck" src="img/pixel/camion.png" alt="" width="68" height="34">
       <ol class="bracket-top">
-        <li><a href="#servicio-aridos"><span class="idx" aria-hidden="true">/0.1</span>Áridos, asfalto y escombros</a></li>
-        <li><a href="#servicio-bateas"><span class="idx" aria-hidden="true">/0.2</span>Equipos con bateas</a></li>
-        <li><a href="#servicio-rampla"><span class="idx" aria-hidden="true">/0.3</span>Rampla plana</a></li>
-        <li><a href="#servicio-camabaja"><span class="idx" aria-hidden="true">/0.4</span>Cama baja</a></li>
+        <li><a href="#servicio-aridos">Áridos, asfalto y escombros</a></li>
+        <li><a href="#servicio-bateas">Equipos con bateas</a></li>
+        <li><a href="#servicio-rampla">Rampla plana</a></li>
+        <li><a href="#servicio-camabaja">Cama baja</a></li>
       </ol>
     </nav>
 
@@ -214,7 +214,6 @@
           <article class="card" id="servicio-aridos">
             <div class="card-media">
               <img src="img/web/servicio-aridos.jpg" alt="Camión con batea roja circulando por un camino recién asfaltado" width="1000" height="750" loading="lazy" decoding="async">
-              <span class="card-num" aria-hidden="true">/0.1</span>
               <span class="card-tag">Obras y pavimentación</span>
             </div>
             <div class="card-body">
@@ -235,7 +234,6 @@
           <article class="card" id="servicio-bateas">
             <div class="card-media">
               <img src="img/web/servicio-bateas.jpg" alt="Tracto verde con batea verde estacionado en faena" width="1000" height="750" loading="lazy" decoding="async">
-              <span class="card-num" aria-hidden="true">/0.2</span>
               <span class="card-tag">Faenas</span>
             </div>
             <div class="card-body">
@@ -256,7 +254,6 @@
           <article class="card" id="servicio-rampla">
             <div class="card-media">
               <img src="img/web/servicio-rampla.jpg" alt="Rampla plana cargada con rollos de tubería corrugada amarrados" width="1000" height="750" loading="lazy" decoding="async">
-              <span class="card-num" aria-hidden="true">/0.3</span>
               <span class="card-tag">Carga general</span>
             </div>
             <div class="card-body">
@@ -277,7 +274,6 @@
           <article class="card" id="servicio-camabaja">
             <div class="card-media">
               <img src="img/web/servicio-camabaja.jpg" alt="Cama baja con estructura de planta de áridos junto a una grúa en faena" width="1000" height="750" loading="lazy" decoding="async">
-              <span class="card-num" aria-hidden="true">/0.4</span>
               <span class="card-tag">Maquinaria pesada</span>
             </div>
             <div class="card-body">
@@ -337,9 +333,9 @@
           <!-- Diagrama de la ruta: un plano en perspectiva con tres paradas -->
           <div class="route-diagram">
             <ol class="route" aria-label="Cobertura Norte a Sur">
-              <li><span class="idx">/0.1</span><strong>Norte</strong></li>
-              <li><span class="idx">/0.2</span><strong>Centro</strong></li>
-              <li><span class="idx">/0.3</span><strong>Sur</strong></li>
+              <li><strong>Norte</strong></li>
+              <li><strong>Centro</strong></li>
+              <li><strong>Sur</strong></li>
             </ol>
             <div class="route-map">
               <svg viewBox="0 0 1024 220" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -400,7 +396,7 @@
 
           <ol class="tiles" aria-label="Cómo coordinamos un traslado">
             <li class="tile">
-              <span class="idx">/0.1 · Solicitud</span>
+              <span class="idx">Solicitud</span>
               <svg class="tile-art" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
                 <path class="dg-dash" d="M40 80 C 90 20, 150 20, 200 60"/>
                 <circle class="dg-ring" cx="40" cy="80" r="10"/><circle class="dg-fill" cx="40" cy="80" r="3"/>
@@ -410,7 +406,7 @@
               <p>Por WhatsApp o con el formulario: comuna de carga, comuna de entrega y tipo de carga.</p>
             </li>
             <li class="tile">
-              <span class="idx">/0.2 · Equipo</span>
+              <span class="idx">Equipo</span>
               <svg class="tile-art" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
                 <path class="dg-line" d="M60 92 L110 74 H200 L150 92 Z"/>
                 <path class="dg-line" d="M60 66 L110 48 H200 L150 66 Z"/>
@@ -421,7 +417,7 @@
               <p>Batea, rampla plana o cama baja, según el tipo, peso y medidas de lo que necesitas mover.</p>
             </li>
             <li class="tile">
-              <span class="idx">/0.3 · Traslado</span>
+              <span class="idx">Traslado</span>
               <svg class="tile-art" viewBox="0 0 240 120" aria-hidden="true" focusable="false">
                 <path class="dg-dash" d="M20 90 H90 L130 40 H220"/>
                 <path class="dg-line" d="M206 28v-8h8M226 20h8v8M234 52v8h-8M214 60h-8v-8"/>
@@ -534,7 +530,6 @@
         <figure class="lightbox-figure">
           <img class="lightbox-img" src="" alt="">
           <figcaption class="lightbox-cap">
-            <span class="idx lightbox-count"></span>
             <span class="lightbox-title"></span>
           </figcaption>
         </figure>

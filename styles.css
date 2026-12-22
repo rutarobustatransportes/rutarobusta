@@ -380,7 +380,6 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
 }
 .slider-stops button:hover,
 .slider-stops button[aria-current="true"] { color: var(--color-white); }
-.slider-stops .idx { color: inherit; }
 .stop-label {
   font-family: var(--font-sans); font-weight: var(--weight-regular);
   font-size: var(--text-eyebrow); line-height: var(--leading-eyebrow);
@@ -781,13 +780,6 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: var(--grad-card-photo);
 }
-.card-num {
-  position: absolute; z-index: 1; left: var(--space-20); bottom: var(--space-12);
-  font-family: var(--font-serif); font-weight: var(--weight-regular);
-  font-size: var(--text-card-num); line-height: 1;
-  letter-spacing: var(--tracking-serif);
-  color: var(--color-white);
-}
 .card-tag {
   position: absolute; z-index: 1; top: var(--space-16); left: var(--space-16);
   padding: var(--space-8) var(--space-10);
@@ -903,7 +895,6 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
   text-align: center;
 }
-.route .idx { margin-bottom: var(--space-10); }
 .route strong {
   font-family: var(--font-serif);
   font-weight: var(--weight-regular);
