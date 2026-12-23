@@ -1460,6 +1460,22 @@ h3 { font-size: var(--text-value-title); line-height: var(--leading-value-title)
   .footer-meta p:last-child { text-align: center; }
 }
 
+/* ---------- Respaldo: trayectoria, horarios y facturación ---------- */
+.trust {
+  list-style: none; margin: var(--space-64) 0 0; padding: var(--space-40) 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-32);
+}
+.trust h3 {
+  margin: 0;
+  font-family: var(--font-serif); font-weight: var(--weight-regular);
+  font-size: var(--text-heading-sm); line-height: var(--leading-heading-sm);
+  letter-spacing: var(--tracking-serif);
+}
+.trust p { margin: var(--space-10) 0 0; color: var(--color-text-support); }
+@media (max-width: 767px) {
+  .trust { grid-template-columns: 1fr; gap: var(--space-24); }
+}
+
 /* ---------- Contacto fijo (derecha, siempre visible) ---------- */
 .contact-float {
   position: fixed; right: var(--space-16); top: 50%; z-index: 40;
